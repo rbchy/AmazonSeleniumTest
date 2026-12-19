@@ -1,0 +1,8 @@
+{
+  "name": "AmazonSeleniumTest",
+  "tests": 19,
+  "result": "19 / 19 unit · live runs skip on bot wall",
+  "passed": 19,
+  "skipped": 0,
+  "counted_from": "JUnit reports of the latest green CI run on the default branch"
+}
