@@ -31,6 +31,14 @@ jobs:
           cache: maven
       - name: Unit tests (no browser)
         run: mvn -B -ntp test -Punit
+      - name: Keep the JUnit reports for the portfolio count (unit tests only, before the dry run)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: junit-unit-${{ strategy.job-index }}
+          path: |
+            **/target/surefire-reports/*.xml
+          if-no-files-found: ignore
       - name: Cucumber dry run - every step is implemented (all features, incl. @manual)
         run: >
           mvn -B -ntp test -Dtest=RunCucumberTest -Dsurefire.failIfNoSpecifiedTests=false
@@ -64,3 +72,11 @@ jobs:
           name: cucumber-report
           path: target/cucumber-reports
           if-no-files-found: ignore
+
+  # Counts the tests above from their JUnit reports and publishes portfolio-stats.json, which keeps the
+  # portfolio (rbchy.github.io/rbchy, the resume, github.com/rbchy) up to date. Never turns CI red.
+  portfolio-stats:
+    needs: [unit]
+    permissions:
+      contents: write
+    uses: rbchy/rbchy/.github/workflows/portfolio-stats.yml@main
